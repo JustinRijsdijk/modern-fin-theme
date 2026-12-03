@@ -36,3 +36,9 @@
 .emby-button {
     transition-duration: 0.1s !important;
 }
+
+.mf-spotlight-slide,
+.mf-spotlight-art {
+    transition: none !important;
+    transform: none !important;
+}

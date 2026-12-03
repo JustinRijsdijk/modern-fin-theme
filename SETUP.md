@@ -74,6 +74,42 @@ They wrap their lines in markers:
 
 Re-running the installer replaces that block; uninstalling removes it. Everything outside the markers is left as it was.
 
+## Spotlight banner (optional)
+
+The large featured banner at the top of the home screen comes from a small script, because Custom CSS can't add new content to Jellyfin. It shows what you're watching first, then your newest movies and shows. Each slide has backdrop art, details, and **Play/Resume** and **More info** buttons.
+
+1. Install the **JavaScript Injector** plugin:
+   - **Dashboard › Plugins › Repositories › +**
+   - Name: `JavaScript Injector`
+   - URL for Jellyfin 10.11: `https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/10.11/manifest.json`
+     (for 10.10 use `…/main/10.10/manifest.json`)
+   - Install **JavaScript Injector** from the **Catalog**, then restart Jellyfin.
+2. Open **Dashboard › Plugins › JavaScript Injector**, add a script named `Modern Fin Spotlight`, paste this, enable it and save:
+
+   ```js
+   (function () {
+       var s = document.createElement('script');
+       s.src = 'https://cdn.jsdelivr.net/gh/JustinRijsdijk/modern-fin-theme@main/scripts/spotlight.js';
+       s.defer = true;
+       document.head.appendChild(s);
+   })();
+   ```
+
+3. Hard-refresh the web client.
+
+Optional settings go **above** the loader in the same script:
+
+```js
+window.ModernFinSpotlightConfig = {
+    maxItems: 5,          // number of slides
+    rotateSeconds: 9,     // 0 = no auto-rotation
+    includeResume: true,  // Continue Watching first
+    includeLatest: true   // then newest movies and shows
+};
+```
+
+The banner only appears in clients that load the web interface: browsers, the desktop apps, and Android in web mode.
+
 ## Docker, Kubernetes and reverse proxies
 
 Nothing special is needed: the theme lives in the server's branding settings, not on disk. Point `--server` at whatever URL you normally use. If your reverse proxy sets a strict `Content-Security-Policy`, allow `cdn.jsdelivr.net`, `fonts.googleapis.com` and `fonts.gstatic.com` in `style-src` / `font-src`.

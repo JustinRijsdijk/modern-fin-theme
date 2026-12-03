@@ -21,6 +21,7 @@ Jellyfin 12 Modern interface.
 - **Four accents**: violet (default), Jellyfin blue, coral or green, swapped with one extra line.
 - **Display type**: *Space Grotesk* for titles and section headings, *Inter* for everything else.
 - **Docked sidebar & toolbar header**: on desktop the menu stays open on the left (server name, then your libraries) and the header becomes a toolbar with a search pill, square icon buttons and a round avatar. Works with both the classic and the new (10.11+/12) interface.
+- **Spotlight banner** (optional script): a large featured banner on the home screen with what you're watching and your newest additions. See [Setup › Spotlight](SETUP.md#spotlight-banner-optional).
 - **Pill tabs**: the active tab is a filled pill.
 - **Cards that respond**: posters lift on hover with an accent ring, and progress bars and played indicators use the accent.
 - **Detail pages**: large tight headlines, a backdrop that fades into the page, and pill-shaped action buttons with Play in the accent.

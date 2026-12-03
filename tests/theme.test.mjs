@@ -77,3 +77,15 @@ test('the app bar never gets a filter that would trap the fixed sidebar', () => 
   const block = theme.match(/@media \(min-width: 64em\) \{\s*\.layout-desktop body\.libraryDocument:not\(\.dashboardDocument\) \.MuiAppBar-root \{([^}]+)\}/)?.[1] || '';
   assert.match(block, /backdrop-filter: none !important/);
 });
+
+test('spotlight styles exist for every class the script creates', async () => {
+  const js = await read('scripts/spotlight.js');
+  const classes = new Set([...js.matchAll(/'(mf-spotlight[\w-]*)/g)].map((m) => m[1]));
+  assert.ok(classes.size > 8);
+  for (const c of classes) assert.match(theme, new RegExp(`\\.${c}\\b`), `.${c} has no styles`);
+});
+
+test('spotlight never builds markup from item data', async () => {
+  const js = await read('scripts/spotlight.js');
+  assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|outerHTML/);
+});
