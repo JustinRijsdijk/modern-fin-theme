@@ -20,7 +20,8 @@ Jellyfin 12 Modern interface.
 - **Deep navy surfaces**: a layered dark palette (`#0A0C12` → `#1F2638`) with hairline borders instead of heavy shadows.
 - **Four accents**: violet (default), Jellyfin blue, coral or green, swapped with one extra line.
 - **Display type**: *Space Grotesk* for titles and section headings, *Inter* for everything else.
-- **Pill tabs and a calm sidebar**: the active tab is a filled pill; the active menu item gets an accent icon.
+- **Docked sidebar & toolbar header**: on desktop the menu stays open on the left (server name, then your libraries) and the header becomes a toolbar with a search pill, square icon buttons and a round avatar. Works with both the classic and the new (10.11+/12) interface.
+- **Pill tabs**: the active tab is a filled pill.
 - **Cards that respond**: posters lift on hover with an accent ring, and progress bars and played indicators use the accent.
 - **Detail pages**: large tight headlines, a backdrop that fades into the page, and pill-shaped action buttons with Play in the accent.
 - **Player & now playing bar**: a darker OSD gradient, accent seek bar and a frosted now-playing bar.
@@ -71,6 +72,7 @@ Add these **after** the main import:
 | `styles/modern-fin-coral.css` | Coral accent (`#FF8A65`) |
 | `styles/modern-fin-green.css` | Green accent (`#4ADE80`) |
 | `styles/modern-fin-lite.css` | No blur, shadows or entrance animations |
+| `styles/modern-fin-classic-nav.css` | Keep Jellyfin's own top bar instead of the docked sidebar |
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/JustinRijsdijk/modern-fin-theme@main/modern-fin.css");

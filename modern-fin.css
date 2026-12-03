@@ -13,6 +13,7 @@
      3. Base & typography
      4. Header & tabs
      5. Navigation drawer
+     5b. Layout: docked sidebar & app header
      6. Cards & posters
      7. Indicators & progress
      8. Home sections
@@ -83,6 +84,10 @@
     --mf-blur: 18px;
     --mf-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
     --mf-card-lift: -4px;
+
+    /* Layout */
+    --mf-sidebar-width: 16rem;
+    --mf-header-height: 4.75rem;
 }
 
 
@@ -310,6 +315,401 @@ html {
 .sidebarDivider {
     background: var(--mf-border) !important;
     margin: 0.75em 1em !important;
+}
+
+
+/* 5b. LAYOUT: DOCKED SIDEBAR & APP HEADER
+   On desktop browsing pages (home, libraries, details, search) the menu is
+   docked open on the left and the header becomes a toolbar with a search
+   pill and square icon buttons. Jellyfin marks those pages with
+   body.libraryDocument; the player, dashboard and login keep their own
+   layouts. To turn docking off, set --mf-sidebar-width: 0 and load
+   styles/modern-fin-classic-nav.css. */
+
+/* Header toolbar (all layouts) */
+.headerTop {
+    padding: 0.85rem 1.75rem !important;
+    gap: 0.75rem;
+}
+
+.headerLeft {
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.headerRight {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.skinHeader .headerButton:not(.headerUserButtonRound) {
+    width: 2.875rem !important;
+    height: 2.875rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px !important;
+    background: var(--mf-surface) !important;
+    border: 1px solid var(--mf-border) !important;
+    color: var(--mf-text-2) !important;
+}
+
+.skinHeader .headerButton.hide {
+    display: none !important;
+}
+
+.skinHeader .headerButton:not(.headerUserButtonRound):hover {
+    background: var(--mf-surface-2) !important;
+    color: var(--mf-text) !important;
+}
+
+.skinHeader .headerButton .material-icons {
+    font-size: 1.3rem;
+}
+
+/* Search button reads as a search field */
+.skinHeader .headerSearchButton:not(.hide) {
+    width: auto !important;
+    min-width: 15rem;
+    padding: 0 1rem !important;
+    justify-content: flex-start;
+    gap: 0.65rem;
+    color: var(--mf-text-muted) !important;
+}
+
+.skinHeader .headerSearchButton:not(.hide)::after {
+    content: "Search movies, shows, music";
+    font-family: var(--mf-font-body);
+    font-size: 0.875rem;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+/* Avatar */
+.skinHeader .headerUserButton {
+    width: 2.875rem !important;
+    height: 2.875rem !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    background: var(--mf-surface-3) !important;
+    border: 0 !important;
+}
+
+.headerUserButtonRound {
+    width: 2.875rem !important;
+    height: 2.875rem !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    background-size: cover;
+    background-position: center;
+}
+
+.pageTitle {
+    margin: 0 0 0 0.25rem !important;
+    color: var(--mf-text) !important;
+}
+
+/* Section tabs sit centred under the toolbar */
+.headerTabs {
+    justify-content: center;
+    padding-bottom: 0.6rem;
+}
+
+@media (min-width: 64em) {
+    /* Docked sidebar */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .mainDrawer {
+        display: flex !important;
+        left: 0 !important;
+        right: auto !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        width: var(--mf-sidebar-width) !important;
+        transform: none !important;
+        z-index: 1000 !important;
+        box-shadow: none !important;
+        visibility: visible !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .mainDrawer-scrollContainer {
+        padding: 5.75rem 0.85rem 2rem !important;
+    }
+
+    /* Brand mark at the top of the sidebar: accent tile + wordmark */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .mainDrawer::before {
+        content: "";
+        position: absolute;
+        top: 1.6rem;
+        left: 1.35rem;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 11px;
+        background: rgb(var(--mf-accent));
+        pointer-events: none;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .mainDrawer::after {
+        content: "Jellyfin";
+        position: absolute;
+        top: 1.6rem;
+        left: 4.25rem;
+        height: 2.25rem;
+        display: flex;
+        align-items: center;
+        font-family: var(--mf-font-display);
+        font-weight: 700;
+        font-size: 1.3rem;
+        letter-spacing: -0.02em;
+        color: var(--mf-text);
+        pointer-events: none;
+    }
+
+    /* The page, header and tab panes make room for the sidebar */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .skinHeader {
+        left: var(--mf-sidebar-width) !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .mainAnimatedPages .page,
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .skinBody > .page {
+        box-sizing: border-box;
+        padding-left: var(--mf-sidebar-width) !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .absolutePageTabContent {
+        left: var(--mf-sidebar-width) !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .nowPlayingBar {
+        left: var(--mf-sidebar-width) !important;
+    }
+
+    /* No menu button or dimming overlay while the sidebar is docked */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .mainDrawerButton,
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .tmla-mask {
+        display: none !important;
+    }
+
+    /* The sidebar carries the brand, so hide the header logo */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .pageTitleWithDefaultLogo {
+        display: none !important;
+    }
+
+    /* Search pill goes left, right after the page title */
+    .layout-desktop .headerTop {
+        justify-content: space-between;
+    }
+
+    .layout-desktop .headerRight {
+        flex: 1 1 auto;
+        justify-content: flex-end;
+    }
+
+    .layout-desktop .headerRight .headerSearchButton {
+        order: -1;
+        margin-right: auto !important;
+        min-width: min(28rem, 40vw);
+    }
+}
+
+/* Jellyfin 10.11+/12 interface: the top bar's library links become the
+   docked sidebar, and its icon buttons become the toolbar. */
+@media (min-width: 64em) {
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root {
+        left: var(--mf-sidebar-width) !important;
+        width: auto !important;
+        right: 0 !important;
+        background: rgba(10, 12, 18, 0.92) !important;
+        /* no filter/transform here: it would trap the fixed sidebar */
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border-bottom: 1px solid var(--mf-border);
+    }
+
+    /* Page content moves right of the sidebar */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) main.MuiBox-root {
+        margin-left: var(--mf-sidebar-width) !important;
+        width: auto !important;
+        max-width: calc(100% - var(--mf-sidebar-width)) !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root > .MuiToolbar-root {
+        min-height: var(--mf-header-height) !important;
+        padding: 0 1.75rem !important;
+        gap: 0.6rem;
+    }
+
+    /* Sidebar */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: var(--mf-sidebar-width);
+        box-sizing: border-box;
+        margin: 0 !important;
+        padding: 1.5rem 0.85rem 2rem;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 2px;
+        overflow-y: auto;
+        background: var(--mf-bg);
+        border-right: 1px solid var(--mf-border);
+        z-index: 1101;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > a {
+        justify-content: flex-start !important;
+        min-height: 2.75rem;
+        margin: 0 !important;
+        padding: 0.65rem 1rem !important;
+        border-radius: 12px !important;
+        font-family: var(--mf-font-body) !important;
+        font-size: 0.95rem !important;
+        font-weight: 500 !important;
+        text-transform: none !important;
+        color: var(--mf-text-2) !important;
+        background: transparent;
+        transition: background-color var(--mf-fast) var(--mf-ease), color var(--mf-fast) var(--mf-ease);
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > a:hover,
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > a:focus-visible {
+        background: var(--mf-surface) !important;
+        color: var(--mf-text) !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > a .MuiButton-startIcon {
+        margin: 0 0.85rem 0 0 !important;
+        color: var(--mf-text-muted);
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > a:hover .MuiButton-startIcon {
+        color: rgb(var(--mf-accent));
+    }
+
+    /* Brand (server name + logo) on top, "Libraries" label under it */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > a:first-child {
+        position: relative;
+        margin-bottom: 2.4rem !important;
+        padding: 0.4rem 0.5rem !important;
+        font-family: var(--mf-font-display) !important;
+        font-size: 1.15rem !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        white-space: normal;
+        text-align: left;
+        color: var(--mf-text) !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > a:first-child .MuiButton-startIcon {
+        margin-right: 0.75rem !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > a:first-child img {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > a:first-child::after {
+        content: "Libraries";
+        position: absolute;
+        left: 0.55rem;
+        bottom: -1.75rem;
+        font-family: var(--mf-font-body);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mf-text-muted);
+    }
+
+    /* Toolbar: search pill on the left, square icon buttons on the right */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiBox-root {
+        flex: 1 1 auto;
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.6rem;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root .MuiIconButton-root {
+        width: 2.875rem;
+        height: 2.875rem;
+        padding: 0 !important;
+        border-radius: 14px !important;
+        background: var(--mf-surface) !important;
+        border: 1px solid var(--mf-border) !important;
+        color: var(--mf-text-2) !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root .MuiIconButton-root:hover {
+        background: var(--mf-surface-2) !important;
+        color: var(--mf-text) !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root .MuiIconButton-root .MuiSvgIcon-root {
+        font-size: 1.3rem;
+    }
+
+    /* The last box holds the user menu; keep it at its natural size */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiBox-root:last-child {
+        flex: 0 0 auto !important;
+    }
+
+    /* The search link is the only <a> among the icon buttons */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiBox-root > a.MuiIconButton-root {
+        order: -1;
+        width: min(28rem, 40vw);
+        margin-right: auto !important;
+        padding: 0 1rem !important;
+        justify-content: flex-start;
+        gap: 0.65rem;
+        color: var(--mf-text-muted) !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiBox-root > a.MuiIconButton-root::after {
+        content: "Search movies, shows, music";
+        font-family: var(--mf-font-body);
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
+    /* Avatar stays round */
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root .MuiIconButton-root:has(.MuiAvatar-root) {
+        border-radius: 50% !important;
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiAvatar-root {
+        width: 2.875rem;
+        height: 2.875rem;
+        background: var(--mf-surface-3);
+        color: var(--mf-text);
+        font-weight: 600;
+    }
+}
+
+@media (max-width: 40em) {
+    .skinHeader .headerSearchButton:not(.hide) {
+        min-width: 0;
+        width: 2.875rem !important;
+        padding: 0 !important;
+        justify-content: center;
+    }
+
+    .skinHeader .headerSearchButton:not(.hide)::after {
+        content: none;
+    }
+
+    .headerTop {
+        padding: 0.6rem 0.9rem !important;
+    }
 }
 
 

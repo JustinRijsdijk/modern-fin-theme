@@ -65,3 +65,15 @@ test('lite mode drops blur and animation', async () => {
   assert.match(lite, /--mf-blur:\s*0/);
   assert.match(lite, /animation:\s*none/);
 });
+
+test('docks the sidebar in both the legacy and the new interface', () => {
+  assert.match(theme, /--mf-sidebar-width:/);
+  assert.match(theme, /body\.libraryDocument:not\(\.dashboardDocument\) \.mainDrawer \{/);
+  assert.match(theme, /\.MuiToolbar-root > \.MuiStack-root:first-child \{[^}]*position: fixed/);
+  assert.match(theme, /main\.MuiBox-root \{[^}]*margin-left: var\(--mf-sidebar-width\)/);
+});
+
+test('the app bar never gets a filter that would trap the fixed sidebar', () => {
+  const block = theme.match(/@media \(min-width: 64em\) \{\s*\.layout-desktop body\.libraryDocument:not\(\.dashboardDocument\) \.MuiAppBar-root \{([^}]+)\}/)?.[1] || '';
+  assert.match(block, /backdrop-filter: none !important/);
+});

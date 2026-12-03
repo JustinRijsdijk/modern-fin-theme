@@ -1,0 +1,54 @@
+/* Modern Fin — Classic navigation
+   Keeps Jellyfin's own top bar / slide-out menu instead of the docked
+   sidebar. Import AFTER modern-fin.css. */
+
+@media (min-width: 64em) {
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .mainDrawer {
+        left: -100vw !important;
+        width: auto !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .mainDrawer::before,
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .mainDrawer::after {
+        content: none !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .skinHeader,
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root,
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .absolutePageTabContent,
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .nowPlayingBar {
+        left: 0 !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .mainAnimatedPages .page,
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .skinBody > .page {
+        padding-left: 0 !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) main.MuiBox-root {
+        margin-left: 0 !important;
+        max-width: none !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child {
+        position: static;
+        width: auto;
+        flex-direction: row !important;
+        align-items: center !important;
+        padding: 0;
+        border-right: 0;
+        background: transparent;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > a:first-child {
+        margin-bottom: 0 !important;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:first-child > a:first-child::after {
+        content: none;
+    }
+
+    .layout-desktop body.libraryDocument:not(.dashboardDocument) .mainDrawerButton {
+        display: inline-flex !important;
+    }
+}
