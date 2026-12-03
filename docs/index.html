@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Fin — a modern theme for Jellyfin</title>
+<meta name="description" content="A deep-navy Jellyfin theme with violet accents, Space Grotesk headings and soft rounded cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"></path></svg></span>
+    Modern Fin
+  </a>
+  <nav aria-label="Site">
+    <a href="#install">Install</a>
+    <a href="#variants">Variants</a>
+    <a href="https://github.com/JustinRijsdijk/modern-fin-theme">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">A theme for Jellyfin</p>
+    <h1>Your media server,<br>dressed for the night.</h1>
+    <p class="lede">Deep navy surfaces, one bright accent, tight display type and cards that respond. One line of CSS, no plugins.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#install">Install</a>
+      <a class="btn btn-ghost" href="https://github.com/JustinRijsdijk/modern-fin-theme">View source</a>
+    </div>
+  </section>
+
+  <section class="preview" aria-label="Theme preview">
+    <div class="mock" role="img" aria-label="Preview of a Jellyfin home screen styled with Modern Fin">
+      <div class="mock-side" aria-hidden="true">
+        <span class="mock-nav on"></span><span class="mock-nav"></span><span class="mock-nav"></span><span class="mock-nav"></span>
+      </div>
+      <div class="mock-main" aria-hidden="true">
+        <div class="mock-tabs"><span class="on">Home</span><span>Favourites</span><span>Collections</span></div>
+        <div class="mock-banner">
+          <div class="moon"></div><div class="sea s1"></div><div class="sea s2"></div><div class="scrim"></div>
+          <div class="banner-copy"><b>The Quiet Current</b><span class="pill">Play</span></div>
+        </div>
+        <div class="mock-row">
+          <div class="poster p1"><i></i></div><div class="poster p2"><i></i></div><div class="poster p3"><i></i></div>
+          <div class="poster p4"><i></i></div><div class="poster p5"><i></i></div><div class="poster p6"><i></i></div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Preview artwork and titles are placeholders.</p>
+  </section>
+
+  <section id="install" class="install">
+    <h2>Install in a minute</h2>
+    <ol class="steps">
+      <li>Open <b>Dashboard › General › Custom CSS</b>.</li>
+      <li>Pick an accent and paste the lines below at the top.</li>
+      <li>Save, set your client theme to <b>Dark</b> and refresh.</li>
+    </ol>
+
+    <fieldset class="accents">
+      <legend>Accent</legend>
+      <label><input type="radio" name="accent" value="violet" checked><span class="sw" style="--c:#B57BD6"></span>Violet</label>
+      <label><input type="radio" name="accent" value="blue"><span class="sw" style="--c:#00A4DC"></span>Blue</label>
+      <label><input type="radio" name="accent" value="coral"><span class="sw" style="--c:#FF8A65"></span>Coral</label>
+      <label><input type="radio" name="accent" value="green"><span class="sw" style="--c:#4ADE80"></span>Green</label>
+      <label class="lite"><input type="checkbox" id="lite"> Lite mode (TVs and low-power devices)</label>
+    </fieldset>
+
+    <div class="code">
+      <pre><code id="snippet"></code></pre>
+      <button class="btn btn-primary copy" id="copy" type="button">Copy</button>
+    </div>
+    <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
+
+    <p class="alt">Prefer a script? <a href="https://github.com/JustinRijsdijk/modern-fin-theme/blob/main/SETUP.md">Use the installer for Linux, macOS or Windows</a>.</p>
+  </section>
+
+  <section id="variants" class="features">
+    <h2>What changes</h2>
+    <div class="grid">
+      <article><h3>Calm sidebar</h3><p>Soft hover states, an accent icon on the active item and small-caps section headers.</p></article>
+      <article><h3>Pill tabs</h3><p>The active tab is a filled pill, so you always know where you are.</p></article>
+      <article><h3>Responsive cards</h3><p>Posters lift on hover with an accent ring; progress bars use your accent.</p></article>
+      <article><h3>Bold detail pages</h3><p>Big, tight titles over a backdrop that fades into the page.</p></article>
+      <article><h3>Player polish</h3><p>A deeper OSD gradient, accent seek bar and frosted now-playing bar.</p></article>
+      <article><h3>Jellyfin 12 ready</h3><p>Styles the new Modern interface through its own theme variables.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>MIT licensed · Not affiliated with the Jellyfin project.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

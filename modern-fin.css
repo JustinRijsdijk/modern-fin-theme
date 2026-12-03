@@ -1,0 +1,1173 @@
+/* ==========================================================================
+   Modern Fin for Jellyfin
+   A deep-navy theme with violet accents, Space Grotesk headings and soft,
+   rounded surfaces. Styles the Desktop (legacy) web client and the
+   Jellyfin 12 Modern (React/MUI) interface.
+
+   Install: Dashboard > General > Custom CSS
+     @import url("https://cdn.jsdelivr.net/gh/JustinRijsdijk/modern-fin-theme@main/modern-fin.css");
+
+   Sections
+     1. Fonts
+     2. Theme variables
+     3. Base & typography
+     4. Header & tabs
+     5. Navigation drawer
+     6. Cards & posters
+     7. Indicators & progress
+     8. Home sections
+     9. Buttons
+    10. Forms & inputs
+    11. Lists, dialogs, menus & toasts
+    12. Detail pages
+    13. Player OSD & now playing bar
+    14. Login page
+    15. Dashboard
+    16. Jellyfin 12 modern UI (MUI)
+    17. Responsive
+    18. Reduced motion
+   ========================================================================== */
+
+
+/* 1. FONTS
+   Replace these imports to use your own fonts, then update the
+   --mf-font-* variables below. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+
+/* 2. THEME VARIABLES
+   Override any of these after the @import line to customise Modern Fin.
+   Colour channels are written as "R, G, B" so alpha variants work. */
+
+:root {
+    /* Accent — active states, progress, primary buttons */
+    --mf-accent: 181, 123, 214;
+    --mf-accent-channel: 181 123 214;
+    /* Text drawn on top of the accent */
+    --mf-on-accent: #0A0C12;
+
+    /* Surfaces, darkest to lightest */
+    --mf-bg: #0A0C12;
+    --mf-surface: #11151F;
+    --mf-surface-2: #161B27;
+    --mf-surface-3: #1F2638;
+    --mf-border: #1B2130;
+    --mf-border-strong: #262D3D;
+
+    /* Text */
+    --mf-text: #E8EAF0;
+    --mf-text-2: #C9D1E0;
+    --mf-text-muted: #9AA3B5;
+
+    /* Status */
+    --mf-success: #4ADE80;
+    --mf-danger: #F87171;
+
+    /* Shape */
+    --mf-radius-sm: 10px;
+    --mf-radius: 16px;
+    --mf-radius-lg: 24px;
+    --mf-pill: 999px;
+
+    /* Type */
+    --mf-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mf-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+
+    /* Motion */
+    --mf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --mf-fast: 0.18s;
+    --mf-normal: 0.32s;
+
+    /* Rendering cost — lowered by styles/modern-fin-lite.css */
+    --mf-blur: 18px;
+    --mf-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    --mf-card-lift: -4px;
+}
+
+
+/* 3. BASE & TYPOGRAPHY */
+
+html,
+body,
+.skinBody,
+.backgroundContainer,
+.backgroundContainer.withBackdrop {
+    background-color: var(--mf-bg) !important;
+}
+
+body,
+.skinBody,
+button,
+input,
+select,
+textarea {
+    font-family: var(--mf-font-body) !important;
+    color: var(--mf-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.sectionTitle,
+.pageTitle,
+.itemName,
+.parentName,
+.formDialogHeaderTitle,
+.dialogHeaderTitle {
+    font-family: var(--mf-font-display) !important;
+    letter-spacing: -0.02em;
+}
+
+h1,
+.itemName.infoText {
+    font-weight: 700 !important;
+}
+
+a,
+a.button-link,
+.button-link {
+    color: rgb(var(--mf-accent));
+}
+
+::selection {
+    background: rgba(var(--mf-accent), 0.35);
+    color: var(--mf-text);
+}
+
+html {
+    scrollbar-color: var(--mf-surface-3) transparent;
+    scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--mf-surface-3);
+    border-radius: var(--mf-pill);
+    border: 3px solid var(--mf-bg);
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+:focus-visible {
+    outline: 2px solid rgb(var(--mf-accent)) !important;
+    outline-offset: 2px;
+}
+
+.fieldDescription,
+.secondaryText,
+.listItemBodyText.secondary,
+.cardText-secondary {
+    color: var(--mf-text-muted) !important;
+}
+
+
+/* 4. HEADER & TABS */
+
+.skinHeader,
+.skinHeader.semiTransparent,
+.skinHeader-withBackground {
+    background: rgba(10, 12, 18, 0.72) !important;
+    backdrop-filter: blur(var(--mf-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--mf-blur)) saturate(140%);
+    border-bottom: 1px solid var(--mf-border);
+    box-shadow: none !important;
+}
+
+.skinHeader.semiTransparent.noHomeButtonHeader,
+.skinHeader.transparentHeader {
+    background: transparent !important;
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.pageTitle {
+    font-size: 1.35em !important;
+    font-weight: 700 !important;
+}
+
+.headerButton,
+.headerUserButton {
+    border-radius: var(--mf-radius-sm) !important;
+    transition: background-color var(--mf-fast) var(--mf-ease);
+}
+
+.headerButton:hover,
+.headerUserButton:hover {
+    background: var(--mf-surface-2) !important;
+}
+
+.headerUserButtonRound img,
+.headerUserButtonRound div {
+    border-radius: 50% !important;
+}
+
+/* Tabs become pills */
+.emby-tabs-slider {
+    display: inline-flex;
+    gap: 6px;
+    padding: 4px;
+    background: var(--mf-surface);
+    border: 1px solid var(--mf-border);
+    border-radius: var(--mf-pill);
+}
+
+.emby-tab-button {
+    font-family: var(--mf-font-body) !important;
+    font-size: 0.9em !important;
+    font-weight: 500 !important;
+    color: var(--mf-text-2) !important;
+    padding: 0.55em 1.1em !important;
+    border-radius: var(--mf-pill) !important;
+    transition: background-color var(--mf-fast) var(--mf-ease),
+                color var(--mf-fast) var(--mf-ease);
+}
+
+.emby-tab-button:hover {
+    color: var(--mf-text) !important;
+    background: var(--mf-surface-2) !important;
+}
+
+.emby-tab-button-active,
+.emby-tab-button-active:hover {
+    color: var(--mf-bg) !important;
+    background: var(--mf-text) !important;
+}
+
+.emby-tab-button-selection-bar,
+.emby-tab-button-indicator {
+    display: none !important;
+}
+
+
+/* 5. NAVIGATION DRAWER */
+
+.mainDrawer {
+    background: var(--mf-bg) !important;
+    border-right: 1px solid var(--mf-border);
+    box-shadow: none !important;
+    transition: transform var(--mf-normal) var(--mf-ease) !important;
+}
+
+.mainDrawer-scrollContainer {
+    padding: 1em 0.75em !important;
+}
+
+.navMenuOption {
+    display: flex !important;
+    align-items: center;
+    gap: 0.85em;
+    margin: 2px 0;
+    padding: 0.75em 1em !important;
+    border-radius: 12px !important;
+    font-size: 0.95em;
+    font-weight: 500;
+    color: var(--mf-text-2) !important;
+    transition: background-color var(--mf-fast) var(--mf-ease),
+                color var(--mf-fast) var(--mf-ease);
+}
+
+.navMenuOption:hover {
+    background: var(--mf-surface) !important;
+    color: var(--mf-text) !important;
+}
+
+.navMenuOption-selected,
+.navMenuOption-selected:hover {
+    background: var(--mf-surface-2) !important;
+    color: #FFFFFF !important;
+    font-weight: 600;
+}
+
+.navMenuOption-selected .navMenuOptionIcon {
+    color: rgb(var(--mf-accent)) !important;
+}
+
+.navMenuOptionIcon {
+    margin-right: 0 !important;
+    color: var(--mf-text-muted);
+}
+
+.sidebarHeader {
+    margin: 1.4em 1em 0.4em !important;
+    padding: 0 !important;
+    font-size: 0.72em !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mf-text-muted) !important;
+    border: 0 !important;
+}
+
+.sidebarDivider {
+    background: var(--mf-border) !important;
+    margin: 0.75em 1em !important;
+}
+
+
+/* 6. CARDS & POSTERS */
+
+.cardBox,
+.visualCardBox {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: var(--mf-radius) !important;
+    transition: transform var(--mf-normal) var(--mf-ease);
+}
+
+.cardScalable,
+.cardImageContainer,
+.cardContent,
+.cardContent-button,
+.cardOverlayContainer,
+.blurhash-canvas {
+    border-radius: var(--mf-radius) !important;
+}
+
+.cardScalable {
+    overflow: hidden;
+    background: var(--mf-surface) !important;
+    box-shadow: 0 0 0 1px var(--mf-border);
+    transition: box-shadow var(--mf-normal) var(--mf-ease);
+}
+
+.cardImageContainer.defaultCardBackground,
+[class*="defaultCardBackground"] {
+    background: var(--mf-surface-2) !important;
+    color: var(--mf-text-muted) !important;
+}
+
+@media (hover: hover) {
+    .card:hover .cardBox {
+        transform: translateY(var(--mf-card-lift));
+    }
+
+    .card:hover .cardScalable {
+        box-shadow: 0 0 0 2px rgba(var(--mf-accent), 0.85), var(--mf-shadow);
+    }
+}
+
+.card:focus .cardScalable,
+.card.show-focus:focus .cardScalable {
+    box-shadow: 0 0 0 3px rgb(var(--mf-accent)) !important;
+}
+
+.cardOverlayContainer {
+    background: linear-gradient(0deg, rgba(10, 12, 18, 0.85) 0%, rgba(10, 12, 18, 0.15) 60%) !important;
+    transition: opacity var(--mf-fast) var(--mf-ease);
+}
+
+.cardOverlayButton {
+    border-radius: 50% !important;
+}
+
+.cardOverlayButton-br .cardOverlayButtonIcon,
+.cardOverlayButtonIcon {
+    background: rgba(17, 21, 31, 0.75) !important;
+    border-radius: 50% !important;
+}
+
+.cardOverlayFab-primary,
+.cardOverlayContainer .btnPlay,
+.cardOverlayButton.cardOverlayFab-primary {
+    background: rgb(var(--mf-accent)) !important;
+    color: var(--mf-on-accent) !important;
+}
+
+.cardText {
+    padding: 0.35em 0.15em 0 !important;
+    font-size: 0.88em;
+}
+
+.cardText-first {
+    font-weight: 600;
+    color: var(--mf-text) !important;
+}
+
+.cardText-secondary {
+    font-size: 0.82em;
+}
+
+.cardFooter,
+.innerCardFooter,
+.innerCardFooterClear {
+    background: transparent !important;
+}
+
+
+/* 7. INDICATORS & PROGRESS */
+
+.itemProgressBar {
+    height: 4px !important;
+    margin: 0 10px 10px !important;
+    border-radius: var(--mf-pill);
+    background: rgba(255, 255, 255, 0.22) !important;
+    overflow: hidden;
+}
+
+.itemProgressBarForeground,
+.itemProgressBarForeground-recording {
+    background: rgb(var(--mf-accent)) !important;
+    border-radius: var(--mf-pill);
+}
+
+.indicator,
+.countIndicator,
+.playedIndicator {
+    background: rgb(var(--mf-accent)) !important;
+    color: var(--mf-on-accent) !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.mediaSourceIndicator,
+.mediaInfoItem,
+.mediaInfoText {
+    border-radius: 6px !important;
+}
+
+.mediaInfoOfficialRating,
+.mediaInfoText,
+.mediaInfoItem.mediaInfoText {
+    background: transparent !important;
+    border: 1px solid #3A4358 !important;
+    color: var(--mf-text-2) !important;
+    font-size: 0.78em;
+    font-weight: 600;
+    padding: 0.15em 0.55em !important;
+}
+
+.starIcon {
+    color: #F2C66D !important;
+}
+
+
+/* 8. HOME SECTIONS */
+
+.homeSectionsContainer .verticalSection,
+.verticalSection {
+    margin-bottom: 2.2em;
+    animation: mf-rise 0.6s var(--mf-ease) both;
+}
+
+.homeSectionsContainer .verticalSection:nth-child(2) { animation-delay: 0.05s; }
+.homeSectionsContainer .verticalSection:nth-child(3) { animation-delay: 0.10s; }
+.homeSectionsContainer .verticalSection:nth-child(4) { animation-delay: 0.15s; }
+.homeSectionsContainer .verticalSection:nth-child(n+5) { animation-delay: 0.20s; }
+
+@keyframes mf-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.sectionTitle,
+.sectionTitle-cards {
+    font-size: 1.45em !important;
+    font-weight: 600 !important;
+    color: var(--mf-text) !important;
+}
+
+.sectionTitleTextButton {
+    color: var(--mf-text) !important;
+}
+
+.sectionTitleTextButton .material-icons {
+    color: var(--mf-text-muted);
+    font-size: 1.1em;
+}
+
+/* "My Media" library tiles */
+.homeLibraryButton,
+.section0 .cardScalable {
+    border-radius: var(--mf-radius-lg) !important;
+}
+
+.emby-scrollbuttons-button,
+.emby-scrollbuttons .paper-icon-button-light {
+    background: var(--mf-surface) !important;
+    border: 1px solid var(--mf-border) !important;
+    border-radius: 50% !important;
+}
+
+
+/* 9. BUTTONS */
+
+.emby-button,
+.button-flat,
+.raised,
+.fab,
+.detailButton,
+.paper-icon-button-light {
+    font-family: var(--mf-font-body) !important;
+    transition: background-color var(--mf-fast) var(--mf-ease),
+                color var(--mf-fast) var(--mf-ease),
+                transform var(--mf-fast) var(--mf-ease);
+}
+
+.raised,
+.emby-button.raised {
+    background: var(--mf-surface-2) !important;
+    color: var(--mf-text) !important;
+    border: 1px solid var(--mf-border-strong) !important;
+    border-radius: var(--mf-pill) !important;
+    box-shadow: none !important;
+    font-weight: 500;
+}
+
+.raised:hover {
+    background: var(--mf-surface-3) !important;
+}
+
+.button-submit,
+.raised.button-submit,
+.btnPlay.raised,
+.emby-button.button-submit {
+    background: rgb(var(--mf-accent)) !important;
+    color: var(--mf-on-accent) !important;
+    border-color: transparent !important;
+    font-weight: 600 !important;
+}
+
+.button-submit:hover,
+.raised.button-submit:hover {
+    background: rgba(var(--mf-accent), 0.88) !important;
+}
+
+.button-delete,
+.raised.button-delete {
+    background: var(--mf-danger) !important;
+    color: #1A0A0A !important;
+}
+
+.emby-button:active,
+.raised:active {
+    transform: scale(0.97);
+}
+
+.paper-icon-button-light {
+    border-radius: 50% !important;
+}
+
+.paper-icon-button-light:hover {
+    background: var(--mf-surface-2) !important;
+    color: var(--mf-text) !important;
+}
+
+.fab {
+    background: rgb(var(--mf-accent)) !important;
+    color: var(--mf-on-accent) !important;
+}
+
+
+/* 10. FORMS & INPUTS */
+
+.emby-input,
+.emby-textarea,
+.emby-select,
+.emby-select-withcolor,
+.searchfields-icon + .emby-input,
+input[type="text"].emby-input,
+input[type="search"].emby-input {
+    background: var(--mf-surface) !important;
+    color: var(--mf-text) !important;
+    border: 1px solid var(--mf-border) !important;
+    border-radius: 12px !important;
+    padding: 0.7em 0.9em !important;
+    transition: border-color var(--mf-fast) var(--mf-ease),
+                box-shadow var(--mf-fast) var(--mf-ease);
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select:focus {
+    border-color: rgb(var(--mf-accent)) !important;
+    box-shadow: 0 0 0 3px rgba(var(--mf-accent), 0.25) !important;
+    outline: none !important;
+}
+
+.inputLabel,
+.selectLabel,
+.textareaLabel {
+    color: var(--mf-text-2) !important;
+    font-weight: 500;
+}
+
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused {
+    color: rgb(var(--mf-accent)) !important;
+}
+
+.selectArrow {
+    color: var(--mf-text-muted) !important;
+}
+
+.checkboxOutline {
+    border-radius: 6px !important;
+    border-color: var(--mf-border-strong) !important;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline,
+.emby-checkbox:checked + .checkboxLabel + .checkboxOutline {
+    background: rgb(var(--mf-accent)) !important;
+    border-color: rgb(var(--mf-accent)) !important;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline .checkboxIcon,
+.checkboxIcon-checked {
+    color: var(--mf-on-accent) !important;
+}
+
+.mdl-switch__track {
+    background: var(--mf-surface-3) !important;
+    border-radius: var(--mf-pill) !important;
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer .mdl-switch__track,
+.mdl-switch.is-checked .mdl-switch__track {
+    background: rgba(var(--mf-accent), 0.5) !important;
+}
+
+.mdl-switch__thumb {
+    background: var(--mf-text-2) !important;
+}
+
+.mdl-switch__input:checked + .mdl-switch__label + .mdl-switch__trackContainer .mdl-switch__thumb,
+.mdl-switch.is-checked .mdl-switch__thumb {
+    background: rgb(var(--mf-accent)) !important;
+}
+
+.mdl-slider-background-flex {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-radius: var(--mf-pill);
+}
+
+.mdl-slider-background-lower {
+    background: rgb(var(--mf-accent)) !important;
+    border-radius: var(--mf-pill);
+}
+
+.mdl-slider-background-upper {
+    background: rgba(255, 255, 255, 0.28) !important;
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    background: #FFFFFF !important;
+}
+
+.mdl-slider::-moz-range-thumb {
+    background: #FFFFFF !important;
+}
+
+.sliderBubble {
+    background: var(--mf-surface-2) !important;
+    border: 1px solid var(--mf-border-strong);
+    border-radius: var(--mf-radius-sm) !important;
+}
+
+
+/* 11. LISTS, DIALOGS, MENUS & TOASTS */
+
+.listItem {
+    border-radius: 12px !important;
+    transition: background-color var(--mf-fast) var(--mf-ease);
+}
+
+.listItem:hover,
+.listItem-button:hover {
+    background: var(--mf-surface) !important;
+}
+
+.listItemImage,
+.listItemImageButton {
+    border-radius: var(--mf-radius-sm) !important;
+    overflow: hidden;
+}
+
+.listItem-border {
+    border-color: var(--mf-border) !important;
+}
+
+.paperList,
+.paper {
+    background: var(--mf-surface) !important;
+    border: 1px solid var(--mf-border) !important;
+    border-radius: var(--mf-radius) !important;
+}
+
+.dialog,
+.focuscontainer.dialog,
+.formDialog {
+    background: var(--mf-surface) !important;
+    color: var(--mf-text) !important;
+    border: 1px solid var(--mf-border) !important;
+    border-radius: var(--mf-radius-lg) !important;
+    box-shadow: var(--mf-shadow) !important;
+}
+
+.dialog-fullscreen,
+.dialog.dialog-fullscreen-lowres {
+    border-radius: 0 !important;
+}
+
+.dialogBackdropOpened {
+    background: rgba(5, 6, 10, 0.7) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.formDialogHeader {
+    background: transparent !important;
+    border-bottom: 1px solid var(--mf-border);
+}
+
+.formDialogFooter {
+    background: var(--mf-surface) !important;
+    border-top: 1px solid var(--mf-border);
+}
+
+.actionSheet {
+    background: var(--mf-surface) !important;
+    border: 1px solid var(--mf-border) !important;
+    border-radius: var(--mf-radius) !important;
+    padding: 6px !important;
+}
+
+.actionSheetMenuItem {
+    border-radius: var(--mf-radius-sm) !important;
+    font-size: 0.95em;
+}
+
+.actionSheetMenuItem:hover {
+    background: var(--mf-surface-2) !important;
+}
+
+.actionsheetMenuItemIcon,
+.actionSheetItemIcon {
+    color: var(--mf-text-muted) !important;
+}
+
+.toast {
+    background: var(--mf-surface-2) !important;
+    color: var(--mf-text) !important;
+    border: 1px solid var(--mf-border-strong);
+    border-radius: var(--mf-radius) !important;
+    box-shadow: var(--mf-shadow) !important;
+    font-weight: 500;
+}
+
+.searchSuggestions,
+.searchSuggestionsList {
+    background: var(--mf-surface) !important;
+    border-radius: var(--mf-radius) !important;
+}
+
+
+/* 12. DETAIL PAGES */
+
+.itemBackdrop {
+    height: 62vh !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+
+.backdropImage {
+    filter: saturate(115%);
+}
+
+.detailPageWrapperContainer,
+.detailPagePrimaryContainer,
+.detailRibbon {
+    background: transparent !important;
+}
+
+.layout-desktop .detailRibbon {
+    background: linear-gradient(0deg, var(--mf-bg) 0%, rgba(10, 12, 18, 0) 100%) !important;
+}
+
+.itemName.infoText,
+.detailPagePrimaryContainer h1 {
+    font-size: clamp(2.2em, 4vw, 3.6em) !important;
+    line-height: 1 !important;
+    letter-spacing: -0.035em !important;
+}
+
+.itemMiscInfo,
+.itemMiscInfo-primary,
+.itemMiscInfo-secondary {
+    color: var(--mf-text-2) !important;
+}
+
+.overview-text,
+.itemOverview {
+    color: #B7BFCE !important;
+    line-height: 1.65;
+    max-width: 72ch;
+}
+
+.detailButton {
+    border-radius: var(--mf-pill) !important;
+    background: var(--mf-surface) !important;
+    border: 1px solid var(--mf-border-strong) !important;
+    margin: 0 0.4em 0.4em 0 !important;
+}
+
+.detailButton:hover {
+    background: var(--mf-surface-2) !important;
+}
+
+.detailButton.btnPlay,
+.mainDetailButtons .btnPlay {
+    background: rgb(var(--mf-accent)) !important;
+    color: var(--mf-on-accent) !important;
+    border-color: transparent !important;
+}
+
+.detailButton-content {
+    padding: 0.6em 0.8em !important;
+}
+
+.detailImageContainer .card .cardScalable {
+    border-radius: var(--mf-radius-lg) !important;
+}
+
+.trackSelections .selectContainer .emby-select {
+    background: var(--mf-surface) !important;
+}
+
+/* Cast & crew */
+.personCard .cardScalable,
+.peopleSection .cardImageContainer {
+    border-radius: 50% !important;
+}
+
+.chapterThumbContainer,
+.chapterCard .cardScalable {
+    border-radius: var(--mf-radius-sm) !important;
+}
+
+
+/* 13. PLAYER OSD & NOW PLAYING BAR */
+
+.videoOsdBottom {
+    background: linear-gradient(0deg, rgba(10, 12, 18, 0.92) 0%, rgba(10, 12, 18, 0) 100%) !important;
+    padding-bottom: 1.2em !important;
+}
+
+.videoOsdBottom .osdControls {
+    gap: 0.25em;
+}
+
+.osdTextContainer,
+.osdTitle {
+    font-family: var(--mf-font-display) !important;
+}
+
+.osdPoster img,
+.osdPoster .cardImageContainer {
+    border-radius: var(--mf-radius-sm) !important;
+}
+
+.videoOsdBottom .btnPause,
+.videoOsdBottom .btnPlay {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-radius: 50% !important;
+}
+
+.upNextDialog,
+.upNextContainer {
+    background: var(--mf-surface) !important;
+    border: 1px solid var(--mf-border) !important;
+    border-radius: var(--mf-radius) !important;
+}
+
+.nowPlayingBar {
+    background: rgba(17, 21, 31, 0.88) !important;
+    backdrop-filter: blur(var(--mf-blur));
+    -webkit-backdrop-filter: blur(var(--mf-blur));
+    border-top: 1px solid var(--mf-border);
+}
+
+.nowPlayingImage {
+    border-radius: var(--mf-radius-sm) !important;
+    overflow: hidden;
+}
+
+.nowPlayingBarTop .mdl-slider-background-lower {
+    background: rgb(var(--mf-accent)) !important;
+}
+
+.playerStats {
+    background: rgba(10, 12, 18, 0.85) !important;
+    border: 1px solid var(--mf-border);
+    border-radius: var(--mf-radius) !important;
+}
+
+
+/* 14. LOGIN PAGE */
+
+#loginPage .padded-left.padded-right,
+.manualLoginForm,
+.visualLoginForm {
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.manualLoginForm {
+    background: var(--mf-surface);
+    border: 1px solid var(--mf-border);
+    border-radius: var(--mf-radius-lg);
+    padding: 2em !important;
+}
+
+#loginPage h1 {
+    font-size: 2.2em !important;
+}
+
+#loginPage .cardScalable {
+    border-radius: 50% !important;
+}
+
+
+/* 15. DASHBOARD */
+
+.dashboardDocument .mainDrawer,
+.dashboardDocument .skinBody {
+    background: var(--mf-bg) !important;
+}
+
+.dashboardSection .paperList,
+.dashboardSections .paper,
+.activeSession {
+    border-radius: var(--mf-radius) !important;
+}
+
+.sessionCardFooter,
+.sessionNowPlayingContent {
+    background: transparent !important;
+}
+
+.backgroundProgress,
+.taskProgressOuter {
+    background: var(--mf-surface-3) !important;
+    border-radius: var(--mf-pill) !important;
+}
+
+.taskProgressInner {
+    background: rgb(var(--mf-accent)) !important;
+    border-radius: var(--mf-pill) !important;
+}
+
+
+/* 16. JELLYFIN 12 MODERN UI (MUI)
+   Jellyfin 12 exposes its palette as CSS variables; setting them restyles
+   most components without fighting specificity. */
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+    --jf-palette-primary-main: rgb(var(--mf-accent));
+    --jf-palette-primary-mainChannel: var(--mf-accent-channel);
+    --jf-palette-primary-contrastText: var(--mf-on-accent);
+    --jf-palette-background-default: var(--mf-bg);
+    --jf-palette-background-paper: var(--mf-surface);
+    --jf-palette-text-primary: var(--mf-text);
+    --jf-palette-text-secondary: var(--mf-text-muted);
+    --jf-palette-divider: var(--mf-border);
+    --jf-palette-AppBar-defaultBg: rgba(10, 12, 18, 0.72);
+    --jf-shape-borderRadius: 12px;
+    --jf-card-borderRadius: var(--mf-radius);
+    --jf-fontFamily: var(--mf-font-body);
+}
+
+.MuiAppBar-root {
+    background: rgba(10, 12, 18, 0.72) !important;
+    backdrop-filter: blur(var(--mf-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--mf-blur)) saturate(140%);
+    border-bottom: 1px solid var(--mf-border);
+    box-shadow: none !important;
+    background-image: none !important;
+}
+
+.MuiToolbar-root {
+    gap: 0.5em;
+}
+
+.MuiTypography-root {
+    font-family: var(--mf-font-body) !important;
+}
+
+.MuiTypography-h1,
+.MuiTypography-h2,
+.MuiTypography-h3,
+.MuiTypography-h4,
+.MuiTypography-h5 {
+    font-family: var(--mf-font-display) !important;
+    letter-spacing: -0.02em !important;
+}
+
+.MuiDrawer-paper {
+    background: var(--mf-bg) !important;
+    background-image: none !important;
+    border-right: 1px solid var(--mf-border) !important;
+}
+
+.MuiListItemButton-root {
+    margin: 2px 0.6em !important;
+    border-radius: 12px !important;
+}
+
+.MuiListItemButton-root:hover {
+    background: var(--mf-surface) !important;
+}
+
+.MuiListItemButton-root.Mui-selected,
+.MuiListItemButton-root.Mui-selected:hover {
+    background: var(--mf-surface-2) !important;
+}
+
+.MuiListItemButton-root.Mui-selected .MuiListItemIcon-root {
+    color: rgb(var(--mf-accent)) !important;
+}
+
+.MuiButton-root {
+    border-radius: var(--mf-pill) !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+.MuiButton-containedPrimary {
+    background: rgb(var(--mf-accent)) !important;
+    color: var(--mf-on-accent) !important;
+}
+
+.MuiIconButton-root {
+    border-radius: 50% !important;
+}
+
+.MuiIconButton-root:hover {
+    background: var(--mf-surface-2) !important;
+}
+
+.MuiMenu-paper,
+.MuiPopover-paper,
+.MuiDialog-paper {
+    background: var(--mf-surface) !important;
+    background-image: none !important;
+    border: 1px solid var(--mf-border) !important;
+    border-radius: var(--mf-radius) !important;
+    box-shadow: var(--mf-shadow) !important;
+}
+
+.MuiDialog-paper {
+    border-radius: var(--mf-radius-lg) !important;
+}
+
+.MuiMenuItem-root {
+    margin: 2px 6px !important;
+    border-radius: var(--mf-radius-sm) !important;
+}
+
+.MuiInputBase-root,
+.MuiOutlinedInput-root {
+    background: var(--mf-surface) !important;
+    border-radius: 12px !important;
+}
+
+.MuiOutlinedInput-notchedOutline {
+    border-color: var(--mf-border) !important;
+}
+
+.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: rgb(var(--mf-accent)) !important;
+}
+
+.MuiChip-root {
+    border-radius: var(--mf-pill) !important;
+}
+
+.MuiLinearProgress-bar {
+    background: rgb(var(--mf-accent)) !important;
+}
+
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+    background: rgba(var(--mf-accent), 0.5) !important;
+}
+
+.MuiSwitch-switchBase.Mui-checked {
+    color: rgb(var(--mf-accent)) !important;
+}
+
+
+/* 17. RESPONSIVE */
+
+.layout-mobile .sectionTitle {
+    font-size: 1.2em !important;
+}
+
+.layout-mobile .itemName.infoText {
+    font-size: 2em !important;
+}
+
+.layout-mobile .emby-tabs-slider {
+    padding: 3px;
+    gap: 2px;
+}
+
+.layout-mobile .emby-tab-button {
+    padding: 0.5em 0.85em !important;
+}
+
+.layout-mobile .itemBackdrop {
+    height: 42vh !important;
+}
+
+.layout-tv .card:focus .cardBox {
+    transform: scale(1.04);
+}
+
+@media (max-width: 600px) {
+    :root {
+        --mf-radius: 12px;
+        --mf-radius-lg: 18px;
+    }
+
+    .manualLoginForm {
+        padding: 1.4em !important;
+    }
+}
+
+@media (min-width: 2200px) {
+    .homeSectionsContainer,
+    .detailPageContent {
+        max-width: 2000px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+
+/* 18. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .verticalSection,
+    .homeSectionsContainer .verticalSection {
+        animation: none !important;
+    }
+
+    .cardBox,
+    .card:hover .cardBox,
+    .mainDrawer {
+        transition: none !important;
+        transform: none !important;
+    }
+}

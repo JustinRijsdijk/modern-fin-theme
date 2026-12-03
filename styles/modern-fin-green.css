@@ -1,0 +1,7 @@
+/* Modern Fin — Green accent
+   Import AFTER modern-fin.css to swap the violet accent for green (#4ADE80). */
+
+:root {
+    --mf-accent: 74, 222, 128;
+    --mf-accent-channel: 74 222 128;
+}

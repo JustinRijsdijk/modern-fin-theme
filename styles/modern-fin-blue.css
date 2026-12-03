@@ -1,0 +1,7 @@
+/* Modern Fin — Blue accent
+   Import AFTER modern-fin.css to swap the violet accent for Jellyfin blue (#00A4DC). */
+
+:root {
+    --mf-accent: 0, 164, 220;
+    --mf-accent-channel: 0 164 220;
+}

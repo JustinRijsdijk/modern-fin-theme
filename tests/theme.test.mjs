@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import test from 'node:test';
+
+const read = (p) => readFile(new URL(`../${p}`, import.meta.url), 'utf8');
+const theme = await read('modern-fin.css');
+
+test('braces are balanced', () => {
+  const stripped = theme.replace(/\/\*[\s\S]*?\*\//g, '');
+  const open = (stripped.match(/{/g) || []).length;
+  const close = (stripped.match(/}/g) || []).length;
+  assert.equal(open, close);
+});
+
+test('@import rules come before any other rule', () => {
+  const stripped = theme.replace(/\/\*[\s\S]*?\*\//g, '').trim();
+  const firstRule = stripped.search(/[^;]\s*{/);
+  const lastImport = stripped.lastIndexOf('@import');
+  assert.ok(lastImport < firstRule);
+});
+
+test('core variables are defined', () => {
+  for (const v of ['accent', 'accent-channel', 'on-accent', 'bg', 'surface', 'border', 'text', 'text-muted', 'radius', 'font-body', 'font-display', 'blur']) {
+    assert.match(theme, new RegExp(`--mf-${v}:`), `--mf-${v} missing`);
+  }
+});
+
+test('every variable used is defined', () => {
+  const defined = new Set([...theme.matchAll(/(--mf-[\w-]+)\s*:/g)].map((m) => m[1]));
+  const used = new Set([...theme.matchAll(/var\((--mf-[\w-]+)/g)].map((m) => m[1]));
+  for (const v of used) assert.ok(defined.has(v), `${v} is used but never defined`);
+});
+
+test('Jellyfin 12 modern UI hooks are styled', () => {
+  assert.match(theme, /html\[data-theme="dark"\]/);
+  assert.match(theme, /--jf-palette-primary-main:/);
+  assert.match(theme, /--jf-palette-primary-mainChannel:/);
+  for (const c of ['MuiAppBar-root', 'MuiDrawer-paper', 'MuiButton-root', 'MuiIconButton-root', 'MuiMenu-paper', 'MuiDialog-paper']) {
+    assert.match(theme, new RegExp(`\\.${c}`), `.${c} missing`);
+  }
+});
+
+test('legacy web client hooks are styled', () => {
+  for (const c of ['skinHeader', 'mainDrawer', 'navMenuOption-selected', 'emby-tab-button-active', 'cardScalable', 'itemProgressBarForeground', 'button-submit', 'videoOsdBottom', 'nowPlayingBar']) {
+    assert.match(theme, new RegExp(`\\.${c}`), `.${c} missing`);
+  }
+});
+
+test('respects reduced motion', () => {
+  assert.match(theme, /prefers-reduced-motion:\s*reduce/);
+});
+
+test('accent presets set both accent variables', async () => {
+  const files = (await readdir(new URL('../styles/', import.meta.url))).filter((f) => /modern-fin-(blue|coral|green)\.css$/.test(f));
+  assert.equal(files.length, 3);
+  for (const f of files) {
+    const css = await read(`styles/${f}`);
+    assert.match(css, /--mf-accent:\s*\d+,\s*\d+,\s*\d+;/, f);
+    assert.match(css, /--mf-accent-channel:\s*\d+ \d+ \d+;/, f);
+  }
+});
+
+test('lite mode drops blur and animation', async () => {
+  const lite = await read('styles/modern-fin-lite.css');
+  assert.match(lite, /--mf-blur:\s*0/);
+  assert.match(lite, /animation:\s*none/);
+});

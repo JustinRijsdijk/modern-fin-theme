@@ -1,0 +1,38 @@
+/* Modern Fin — Lite
+   Optional override for low-power devices (smart TVs, older phones,
+   Raspberry Pi clients). Import AFTER modern-fin.css. */
+
+:root {
+    --mf-blur: 0px;
+    --mf-shadow: none;
+    --mf-card-lift: 0px;
+}
+
+.skinHeader,
+.MuiAppBar-root,
+.nowPlayingBar,
+.dialogBackdropOpened {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.skinHeader,
+.MuiAppBar-root {
+    background: var(--mf-bg) !important;
+}
+
+.verticalSection,
+.homeSectionsContainer .verticalSection {
+    animation: none !important;
+}
+
+.cardBox,
+.cardScalable,
+.navMenuOption,
+.emby-tab-button,
+.listItem,
+.actionSheetMenuItem,
+.raised,
+.emby-button {
+    transition-duration: 0.1s !important;
+}
