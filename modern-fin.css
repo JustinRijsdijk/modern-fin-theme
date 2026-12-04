@@ -253,6 +253,23 @@ html {
     display: none !important;
 }
 
+/* Focus (TV remote / keyboard): a ring inside the pill instead of
+   Jellyfin's 1.3x zoom, which breaks out of the pill bar */
+.emby-tabs-slider .emby-tab-button.show-focus:focus,
+.emby-tabs-slider .emby-tab-button:focus-visible {
+    transform: none !important;
+    outline: none !important;
+    background: var(--mf-surface-2) !important;
+    color: var(--mf-text) !important;
+    box-shadow: inset 0 0 0 2px rgb(var(--mf-accent)) !important;
+}
+
+.emby-tabs-slider .emby-tab-button-active.show-focus:focus,
+.emby-tabs-slider .emby-tab-button-active:focus-visible {
+    background: var(--mf-text) !important;
+    color: var(--mf-bg) !important;
+}
+
 
 /* 5. NAVIGATION DRAWER */
 
@@ -1156,6 +1173,27 @@ html {
 .mf-spotlight-dots button[aria-current="true"]::before {
     width: 1.25rem;
     background: var(--mf-text);
+}
+
+/* Focus: rings that follow each control's shape */
+.mf-spotlight-dots button:focus,
+.mf-spotlight-dots button:focus-visible,
+.mf-spotlight-play:focus,
+.mf-spotlight-info:focus {
+    outline: none !important;
+}
+
+.mf-spotlight-dots button:focus-visible::before,
+.layout-tv .mf-spotlight-dots button:focus::before {
+    background: var(--mf-text);
+    box-shadow: 0 0 0 3px var(--mf-bg), 0 0 0 5px rgb(var(--mf-accent));
+}
+
+.mf-spotlight-play:focus-visible,
+.mf-spotlight-info:focus-visible,
+.layout-tv .mf-spotlight-play:focus,
+.layout-tv .mf-spotlight-info:focus {
+    box-shadow: 0 0 0 3px var(--mf-bg), 0 0 0 5px rgb(var(--mf-accent));
 }
 
 @media (max-width: 40em) {
