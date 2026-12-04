@@ -329,7 +329,7 @@ html {
 
 /* Header toolbar (all layouts) */
 .headerTop {
-    padding: 0.85rem 1.75rem !important;
+    padding: 1.1rem 1.75rem !important;
     gap: 0.75rem;
 }
 
@@ -418,6 +418,22 @@ html {
 .headerTabs {
     justify-content: center;
     padding-bottom: 0.6rem;
+}
+
+/* On wide screens Jellyfin pulls the tabs up into the toolbar row with a
+   fixed negative margin, which clips a taller toolbar. Centre them in the
+   row instead, so the header always fits its content. */
+@media (min-width: 100em) {
+    .skinHeader .headerTabs {
+        position: absolute !important;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 1;
+    }
 }
 
 @media (min-width: 64em) {
