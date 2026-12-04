@@ -909,7 +909,7 @@ html {
 
 .mf-spotlight-stage {
     position: relative;
-    height: clamp(18rem, 44vh, 30rem);
+    height: clamp(20rem, 48vh, 32rem);
     border-radius: 28px;
     overflow: hidden;
     background: var(--mf-surface);
@@ -962,6 +962,11 @@ html {
     flex-direction: column;
     justify-content: flex-end;
     gap: 0.9rem;
+    overflow: hidden;
+}
+
+.mf-spotlight-body > * {
+    flex-shrink: 0;
 }
 
 .mf-spotlight-eyebrow {
@@ -1017,9 +1022,16 @@ html {
     line-height: 1.6;
     color: #B7BFCE;
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+/* Short screens: drop the description before anything gets clipped */
+@media (max-height: 760px) {
+    .mf-spotlight-overview {
+        display: none;
+    }
 }
 
 .mf-spotlight-actions {
@@ -1764,6 +1776,14 @@ html[data-theme="dark"] body {
 
 .MuiSwitch-switchBase.Mui-checked {
     color: rgb(var(--mf-accent)) !important;
+}
+
+
+/* TV layout: Jellyfin renders both its classic header (the one the remote
+   navigates) and the new app bar. Keep only the classic one. */
+.layout-tv .MuiAppBar-root,
+.layout-tv .MuiAppBar-root + div:empty {
+    display: none !important;
 }
 
 

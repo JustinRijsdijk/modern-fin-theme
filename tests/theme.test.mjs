@@ -89,3 +89,7 @@ test('spotlight never builds markup from item data', async () => {
   const js = await read('scripts/spotlight.js');
   assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|outerHTML/);
 });
+
+test('TV layout shows a single header', () => {
+  assert.match(theme, /\.layout-tv \.MuiAppBar-root,\s*\.layout-tv \.MuiAppBar-root \+ div:empty \{\s*display: none !important;/);
+});
