@@ -772,6 +772,13 @@ html {
     }
 }
 
+/* Cards show focus as a ring on the image only, not a box around the card */
+.card:focus,
+.card:focus-visible,
+.card.show-focus:focus {
+    outline: none !important;
+}
+
 .card:focus .cardScalable,
 .card.show-focus:focus .cardScalable {
     box-shadow: 0 0 0 3px rgb(var(--mf-accent)) !important;
