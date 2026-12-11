@@ -93,3 +93,10 @@ test('spotlight never builds markup from item data', async () => {
 test('TV layout shows a single header', () => {
   assert.match(theme, /\.layout-tv \.MuiAppBar-root,\s*\.layout-tv \.MuiAppBar-root \+ div:empty \{\s*display: none !important;/);
 });
+
+test('player header stays a transparent, full-width fade', () => {
+  const block = theme.match(/\.skinHeader\.osdHeader,[^{]+\{([^}]+)\}/)?.[1] || '';
+  assert.match(block, /left: 0 !important/);
+  assert.match(block, /linear-gradient/);
+  assert.match(block, /border: 0 !important/);
+});
