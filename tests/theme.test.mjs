@@ -100,3 +100,10 @@ test('player header stays a transparent, full-width fade', () => {
   assert.match(block, /linear-gradient/);
   assert.match(block, /border: 0 !important/);
 });
+
+test('the player stays see-through', () => {
+  const base = theme.match(/html,\s*body,[^{]*\{[^}]*--mf-bg[^}]*\}/)?.[0] || '';
+  assert.doesNotMatch(base, /\.skinBody/);
+  assert.match(theme, /\.transparentDocument body,[\s\S]*?background-color: transparent !important/);
+  assert.match(theme, /\.layout-desktop\.transparentDocument body\.libraryDocument[^{]*main\.MuiBox-root \{\s*margin-left: 0/);
+});

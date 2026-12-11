@@ -96,10 +96,17 @@
 
 html,
 body,
-.skinBody,
 .backgroundContainer,
 .backgroundContainer.withBackdrop {
     background-color: var(--mf-bg) !important;
+}
+
+/* The player makes the page see-through so the video shows. Keep it so:
+   .skinBody also wraps the player's header, so it must never be painted. */
+html.transparentDocument,
+.transparentDocument body,
+.transparentDocument .backgroundContainer {
+    background-color: transparent !important;
 }
 
 body,
@@ -567,6 +574,12 @@ html {
         margin-left: var(--mf-sidebar-width) !important;
         width: auto !important;
         max-width: calc(100% - var(--mf-sidebar-width)) !important;
+    }
+
+    /* ...but not while the video player is open */
+    .layout-desktop.transparentDocument body.libraryDocument:not(.dashboardDocument) main.MuiBox-root {
+        margin-left: 0 !important;
+        max-width: none !important;
     }
 
     .layout-desktop body.libraryDocument:not(.dashboardDocument) .MuiAppBar-root > .MuiToolbar-root {
